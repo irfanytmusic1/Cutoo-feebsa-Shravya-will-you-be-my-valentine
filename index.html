@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Valentine 💘</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+  }
+
+  .container {
+    text-align: center;
+  }
+
+  h1 {
+    color: #fff;
+    font-size: 2rem;
+    margin-bottom: 30px;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.3);
+  }
+
+  button {
+    padding: 15px 25px;
+    font-size: 1.1rem;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+  }
+
+  #yesBtn {
+    background: #ff2d55;
+    color: white;
+    margin-right: 20px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+  }
+
+  #noBtn {
+    position: absolute;
+    background: #fff;
+    color: #333;
+  }
+
+  .modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+  }
+
+  .modal-content {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 400px;
+    animation: pop 0.4s ease;
+  }
+
+  @keyframes pop {
+    from { transform: scale(0.7); }
+    to { transform: scale(1); }
+  }
+
+  input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    font-size: 1rem;
+  }
+
+  .submit {
+    margin-top: 15px;
+    width: 100%;
+    background: #ff2d55;
+    color: white;
+    padding: 10px;
+    border-radius: 20px;
+    border: none;
+  }
+
+  .celebrate {
+    position: fixed;
+    inset: 0;
+    background: #000000aa;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-align: center;
+    z-index: 20;
+  }
+
+  .celebrate h2 {
+    animation: glow 1.5s infinite alternate;
+  }
+
+  @keyframes glow {
+    from { text-shadow: 0 0 10px pink; }
+    to { text-shadow: 0 0 30px red; }
+  }
+
+  .heart {
+    position: absolute;
+    font-size: 2rem;
+    animation: fall 4s linear infinite;
+  }
+
+  @keyframes fall {
+    from { transform: translateY(-100px); }
+    to { transform: translateY(110vh); }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Shravya, will you be my Valentine? 💘</h1>
+  <button id="yesBtn">Yes, my irfyy 💖</button>
+  <button id="noBtn">nof</button>
+</div>
+
+<!-- Math Modal -->
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <p id="question"></p>
+    <input id="answer" placeholder="Answer here..." />
+    <button class="submit" onclick="submitAnswer()">Submit</button>
+  </div>
+</div>
+
+<!-- Celebration -->
+<div class="celebrate" id="celebrate">
+  <h2>
+    I knew it my cutoo 🥺💖<br><br>
+    i love you so much my lil cutoo shravya<br>
+    my lil feebu Bujji 🤗🤗😘😘<br>
+    I will eat you 😋😋
+  </h2>
+</div>
+
+<audio id="whoosh" src="https://assets.mixkit.co/sfx/preview/mixkit-fast-small-sweep-transition-166.wav"></audio>
+<audio id="error" src="https://assets.mixkit.co/sfx/preview/mixkit-wrong-answer-fail-notification-946.wav"></audio>
+<audio id="love" src="https://assets.mixkit.co/sfx/preview/mixkit-romantic-piano-melody-loop-386.wav"></audio>
+
+<script>
+let noClicks = 0;
+let stage = 0;
+
+const noBtn = document.getElementById("noBtn");
+const modal = document.getElementById("modal");
+const questionEl = document.getElementById("question");
+const answerEl = document.getElementById("answer");
+
+const questions = [
+  { q: "2 + 2 = ?", a: "4" },
+  { q: "5 × 12 = ?", a: "60" },
+  { q: "∫ x dx ?", a: "x^2/2" },
+  { q: "Solve: lim x→0 (sinx/x)", a: "1" },
+  { q: "Prove the Riemann Hypothesis.", a: null } // UNSOLVABLE
+];
+
+noBtn.addEventListener("click", () => {
+  document.getElementById("whoosh").play();
+
+  noClicks++;
+
+  if (noClicks === 1) noBtn.textContent = "😠 dhokha";
+  else if (noClicks === 2) noBtn.textContent = "magar kyu 😞";
+  else if (noClicks === 3) noBtn.textContent = "click yes 😡😡";
+  else {
+    modal.style.display = "flex";
+    questionEl.textContent = questions[stage].q;
+    return;
+  }
+
+  moveButton();
+});
+
+function moveButton() {
+  const x = Math.random() * (window.innerWidth - 100);
+  const y = Math.random() * (window.innerHeight - 50);
+  noBtn.style.transform = `translate(${x}px, ${y}px)`;
+}
+
+function submitAnswer() {
+  const correct = questions[stage].a;
+
+  if (correct === null || answerEl.value.trim() !== correct) {
+    document.getElementById("error").play();
+    modal.style.display = "none";
+    triggerYes();
+    return;
+  }
+
+  stage++;
+  answerEl.value = "";
+  questionEl.textContent = questions[stage].q;
+}
+
+document.getElementById("yesBtn").addEventListener("click", triggerYes);
+
+function triggerYes() {
+  document.getElementById("love").play();
+  modal.style.display = "none";
+  document.getElementById("celebrate").style.display = "flex";
+
+  for (let i = 0; i < 30; i++) {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.textContent = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = 2 + Math.random() * 3 + "s";
+    document.body.appendChild(heart);
+  }
+}
+</script>
+
+</body>
+</html>
